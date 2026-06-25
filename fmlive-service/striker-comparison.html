@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Shortlist striker comparison</title>
+  <style>
+    :root { --bg:#0b1220; --panel:#121d30; --text:#eef4ff; --muted:#91a2bb; --grid:#29405d; }
+    * { box-sizing:border-box }
+    body { margin:0; background:radial-gradient(circle at top left,#173050 0,#0b1220 45%); color:var(--text); font:15px/1.45 system-ui,sans-serif }
+    main { max-width:1180px; margin:auto; padding:38px 24px 60px }
+    h1 { margin:0 0 4px; font-size:clamp(28px,4vw,46px); letter-spacing:-.04em }
+    h2 { margin:0 0 16px; font-size:19px }
+    .lede,.note { color:var(--muted) }
+    .grid { display:grid; grid-template-columns:1.15fr .85fr; gap:18px; margin-top:28px }
+    .card { background:rgba(18,29,48,.92); border:1px solid #223754; border-radius:16px; padding:20px; box-shadow:0 18px 55px #0005 }
+    .wide { grid-column:1/-1 }
+    svg { display:block; width:100%; height:auto; overflow:visible }
+    table { width:100%; border-collapse:collapse; font-size:13px }
+    th,td { padding:10px 9px; border-bottom:1px solid #223754; text-align:right }
+    th:first-child,td:first-child { text-align:left }
+    th { color:var(--muted); font-weight:600 }
+    .legend { display:flex; flex-wrap:wrap; gap:14px; margin:8px 0 0; color:var(--muted); font-size:13px }
+    .dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:6px }
+    @media(max-width:800px){ .grid{grid-template-columns:1fr}.wide{grid-column:auto}.card{overflow-x:auto} }
+  </style>
+</head>
+<body><main>
+  <h1>Who looks like a striker?</h1>
+  <div class="lede">Four-player comparison from the current FM26 shortlist export · scouting-range midpoints · attributes scored on FM's 1–20 scale</div>
+  <section class="grid">
+    <article class="card wide">
+      <h2>Role-fit scores</h2>
+      <svg id="bars" viewBox="0 0 1080 330" aria-label="Role fit comparison"></svg>
+      <div class="legend" id="legend"></div>
+    </article>
+    <article class="card">
+      <h2>Movement & finishing versus speed</h2>
+      <svg id="scatter" viewBox="0 0 640 500" aria-label="Striker profile scatter plot"></svg>
+      <p class="note">Bubble size represents aerial threat (Heading + Jumping Reach). Upper-right is the strongest transition/poaching profile.</p>
+    </article>
+    <article class="card">
+      <h2>Reading the shortlist</h2>
+      <p><b>Jayden Danns</b> is the clearest all-round striker: good movement, pace and no obvious technical weakness.</p>
+      <p><b>Román Tapia</b> is the best pure finisher and technician, but his speed and low Determination make him a more specialised possession-forward bet.</p>
+      <p><b>Juma Bah</b> is an elite aerial reference point but lacks striker technique and finishing. <b>Cristhian Mosquera</b> offers speed and aerial presence, not penalty-box quality.</p>
+      <p class="note">Role scores are comparative indicators, not FM role suitability calculations.</p>
+    </article>
+    <article class="card wide">
+      <h2>Underlying midpoint ratings</h2>
+      <table id="ratings"></table>
+    </article>
+  </section>
+</main>
+<script>
+const players = [
+ {name:'Jayden Danns',age:24,pos:'AM (RLC), ST (C)',c:'#45d6a4',fin:14,otb:15.5,comp:15,first:14,tech:14,pace:16,acc:13.5,head:13,jump:13,work:14},
+ {name:'Román Tapia',age:21,pos:'Deep-Lying Forward',c:'#ffbe55',fin:16,otb:13,comp:12.5,first:14.5,tech:15,pace:10,acc:8,head:11,jump:9.5,work:12},
+ {name:'Juma Bah',age:24,pos:'Centre-Back',c:'#7fb5ff',fin:3.5,otb:9,comp:13.5,first:6.5,tech:8,pace:15.5,acc:13,head:15.5,jump:17.5,work:12},
+ {name:'Cristhian Mosquera',age:26,pos:'Inside Full-Back',c:'#d58cff',fin:5,otb:8.5,comp:14.5,first:13.5,tech:9.5,pace:18,acc:13.5,head:14,jump:16,work:12.5}
+];
+const roles = [
+ {name:'Poacher',score:p=>.30*p.fin+.25*p.otb+.15*p.comp+.15*p.pace+.15*p.acc},
+ {name:'Complete forward',score:p=>[p.fin,p.otb,p.comp,p.first,p.tech,p.pace,p.acc,(p.head+p.jump)/2,p.work].reduce((a,b)=>a+b)/9},
+ {name:'Aerial focal point',score:p=>.25*p.head+.25*p.jump+.20*p.fin+.15*p.comp+.15*p.otb}
+];
+const NS='http://www.w3.org/2000/svg';
+const el=(tag,a={},text='')=>{const n=document.createElementNS(NS,tag);Object.entries(a).forEach(([k,v])=>n.setAttribute(k,v));n.textContent=text;return n};
+const bars=document.querySelector('#bars');
+roles.forEach((role,ri)=>{
+  const y=44+ri*92;
+  bars.append(el('text',{x:0,y:y+18,fill:'#eef4ff','font-size':15,'font-weight':700},role.name));
+  [5,10,15,20].forEach(v=>bars.append(el('line',{x1:170+v*43,x2:170+v*43,y1:y-13,y2:y+60,stroke:'#29405d'})));
+  players.forEach((p,pi)=>{
+    const value=role.score(p), by=y+pi*15;
+    bars.append(el('rect',{x:170,y:by,width:value*43,height:10,rx:5,fill:p.c}));
+    bars.append(el('text',{x:178+value*43,y:by+9,fill:'#eef4ff','font-size':11},value.toFixed(1)));
+  });
+});
+document.querySelector('#legend').innerHTML=players.map(p=>`<span><i class="dot" style="background:${p.c}"></i>${p.name}</span>`).join('');
+
+const scatter=document.querySelector('#scatter'), m={l:62,r:25,t:25,b:58}, W=640,H=500;
+const x=v=>m.l+(v-4)/(17-4)*(W-m.l-m.r), y=v=>H-m.b-(v-7)/(18-7)*(H-m.t-m.b);
+for(let v=4;v<=16;v+=2){scatter.append(el('line',{x1:x(v),x2:x(v),y1:m.t,y2:H-m.b,stroke:'#29405d'}));scatter.append(el('text',{x:x(v),y:H-m.b+20,fill:'#91a2bb','text-anchor':'middle'},v))}
+for(let v=8;v<=18;v+=2){scatter.append(el('line',{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v),stroke:'#29405d'}));scatter.append(el('text',{x:m.l-12,y:y(v)+4,fill:'#91a2bb','text-anchor':'end'},v))}
+scatter.append(el('text',{x:(m.l+W-m.r)/2,y:H-10,fill:'#91a2bb','text-anchor':'middle'},'Finishing + off-ball movement'));
+scatter.append(el('text',{x:16,y:(m.t+H-m.b)/2,fill:'#91a2bb',transform:`rotate(-90 16 ${(m.t+H-m.b)/2})`,'text-anchor':'middle'},'Pace + acceleration'));
+players.forEach(p=>{const xv=(p.fin+p.otb)/2,yv=(p.pace+p.acc)/2,r=10+(p.head+p.jump)/5;scatter.append(el('circle',{cx:x(xv),cy:y(yv),r,fill:p.c,'fill-opacity':.75,stroke:'#fff','stroke-width':1.5}));scatter.append(el('text',{x:x(xv)+r+5,y:y(yv)+4,fill:'#eef4ff','font-size':12},p.name))});
+
+const cols=[['Fin', 'fin'],['Off ball','otb'],['Comp','comp'],['1st touch','first'],['Tech','tech'],['Pace','pace'],['Acc','acc'],['Head','head'],['Jump','jump'],['Work','work']];
+document.querySelector('#ratings').innerHTML='<thead><tr><th>Player</th>'+cols.map(c=>`<th>${c[0]}</th>`).join('')+'</tr></thead><tbody>'+players.map(p=>'<tr><td><b>'+p.name+'</b><br><span class="note">'+p.age+' · '+p.pos+'</span></td>'+cols.map(c=>`<td>${p[c[1]]}</td>`).join('')+'</tr>').join('')+'</tbody>';
+</script></body></html>

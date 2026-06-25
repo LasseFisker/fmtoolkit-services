@@ -1,0 +1,12 @@
+**/bin/
+**/obj/
+.vs/
+*.user
+.dotnet-home/
+.dotnet-sdk/
+.nuget-packages/
+.appdata/
+dotnet-install.ps1
+.tools/
+__pycache__/
+*.pyc

@@ -1,0 +1,247 @@
+{
+  "requestId": "e7d0fed4b1644c7e8cd31b55ff2ef229",
+  "generatedAtUtc": "2026-06-23T17:36:28.8270956Z",
+  "count": 26,
+  "columns": [
+    {
+      "index": 0,
+      "key": "Player",
+      "header": "Player"
+    },
+    {
+      "index": 1,
+      "key": "Position",
+      "header": "Position"
+    },
+    {
+      "index": 2,
+      "key": "Age",
+      "header": "Age"
+    },
+    {
+      "index": 3,
+      "key": "Nation",
+      "header": "Nation"
+    },
+    {
+      "index": 4,
+      "key": "Played",
+      "header": "Played"
+    },
+    {
+      "index": 5,
+      "key": "Rating",
+      "header": "Rating"
+    }
+  ],
+  "players": [
+    {
+      "Player": "Gabriel Pereira",
+      "Position": "D (C)",
+      "Age": "30",
+      "Nation": "BRA",
+      "Played": "0",
+      "Rating": "-"
+    },
+    {
+      "Player": "Kota Takai",
+      "Position": "D (C)",
+      "Age": "25",
+      "Nation": "JPN",
+      "Played": "0",
+      "Rating": "-"
+    },
+    {
+      "Player": "Rio Hennem",
+      "Position": "D/WB/M (R)",
+      "Age": "20",
+      "Nation": "SCO",
+      "Played": "0",
+      "Rating": "-"
+    },
+    {
+      "Player": "Jayden Bogle",
+      "Position": "D/WB (R)",
+      "Age": "29",
+      "Nation": "ENG",
+      "Played": "0",
+      "Rating": "-"
+    },
+    {
+      "Player": "Urko González",
+      "Position": "D (C), DM, M (C)",
+      "Age": "29",
+      "Nation": "ESP",
+      "Played": "0",
+      "Rating": "-"
+    },
+    {
+      "Player": "Dauda Iddrisa",
+      "Position": "D (C), DM, M (C)",
+      "Age": "22",
+      "Nation": "ITA",
+      "Played": "0",
+      "Rating": "-"
+    },
+    {
+      "Player": "Jayce Fitzgerald",
+      "Position": "D (C), DM, M/AM (C)",
+      "Age": "23",
+      "Nation": "ENG",
+      "Played": "0",
+      "Rating": "-"
+    },
+    {
+      "Player": "Leif Davis",
+      "Position": "D/WB (L)",
+      "Age": "30",
+      "Nation": "ENG",
+      "Played": "0",
+      "Rating": "-"
+    },
+    {
+      "Player": "Dean Benamar",
+      "Position": "D/WB/M (L)",
+      "Age": "22",
+      "Nation": "ENG",
+      "Played": "0",
+      "Rating": "-"
+    },
+    {
+      "Player": "Owen Wijndal",
+      "Position": "D/WB/M (L)",
+      "Age": "30",
+      "Nation": "NED",
+      "Played": "0",
+      "Rating": "-"
+    },
+    {
+      "Player": "Freddie Potts",
+      "Position": "DM, M (C)",
+      "Age": "26",
+      "Nation": "ENG",
+      "Played": "0",
+      "Rating": "-"
+    },
+    {
+      "Player": "Vitaly Janelt",
+      "Position": "DM, M (C)",
+      "Age": "32",
+      "Nation": "GER",
+      "Played": "0",
+      "Rating": "-"
+    },
+    {
+      "Player": "Christian Ordoñez",
+      "Position": "DM, M (C)",
+      "Age": "25",
+      "Nation": "ARG",
+      "Played": "0",
+      "Rating": "-"
+    },
+    {
+      "Player": "Joél Drakes-Thomas",
+      "Position": "WB/M (RL), AM (RLC)",
+      "Age": "21",
+      "Nation": "ENG",
+      "Played": "0",
+      "Rating": "-"
+    },
+    {
+      "Player": "Christantus Uche",
+      "Position": "DM, M (C), AM (LC), ST (C)",
+      "Age": "27",
+      "Nation": "NGA",
+      "Played": "0",
+      "Rating": "-"
+    },
+    {
+      "Player": "Justin Devenny",
+      "Position": "WB (L), DM, M (LC), AM (C)",
+      "Age": "26",
+      "Nation": "NIR",
+      "Played": "0",
+      "Rating": "-"
+    },
+    {
+      "Player": "Yeremy Pino",
+      "Position": "M (RL), AM (RLC)",
+      "Age": "27",
+      "Nation": "ESP",
+      "Played": "0",
+      "Rating": "-"
+    },
+    {
+      "Player": "Viktor Tsygankov",
+      "Position": "M (RL), AM (RLC)",
+      "Age": "32",
+      "Nation": "UKR",
+      "Played": "0",
+      "Rating": "-"
+    },
+    {
+      "Player": "Hamza Swed",
+      "Position": "M/AM (RL)",
+      "Age": "21",
+      "Nation": "UAE",
+      "Played": "0",
+      "Rating": "-"
+    },
+    {
+      "Player": "Justin Kluivert",
+      "Position": "M (L), AM (RLC), ST (C)",
+      "Age": "31",
+      "Nation": "NED",
+      "Played": "0",
+      "Rating": "-"
+    },
+    {
+      "Player": "Romain Esse",
+      "Position": "M (RL), AM (RLC)",
+      "Age": "25",
+      "Nation": "CIV",
+      "Played": "0",
+      "Rating": "-"
+    },
+    {
+      "Player": "Brennan Johnson",
+      "Position": "M (RL), AM (RLC), ST (C)",
+      "Age": "29",
+      "Nation": "WAL",
+      "Played": "0",
+      "Rating": "-"
+    },
+    {
+      "Player": "Pablo Felipe",
+      "Position": "AM (R), ST (C)",
+      "Age": "26",
+      "Nation": "POR",
+      "Played": "0",
+      "Rating": "-"
+    },
+    {
+      "Player": "Dango Ouattara",
+      "Position": "AM (RL), ST (C)",
+      "Age": "28",
+      "Nation": "BFA",
+      "Played": "0",
+      "Rating": "-"
+    },
+    {
+      "Player": "Jørgen Strand Larsen",
+      "Position": "ST (C)",
+      "Age": "30",
+      "Nation": "NOR",
+      "Played": "0",
+      "Rating": "-"
+    },
+    {
+      "Player": "Jonny Singer",
+      "Position": "ST (C)",
+      "Age": "20",
+      "Nation": "ENG",
+      "Played": "0",
+      "Rating": "-"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <FM26Dir Condition="'$(FM26Dir)' == ''">D:\Program Files (x86)\Steam\steamapps\common\Football Manager 26</FM26Dir>
+    <BepInExCore>$(FM26Dir)\BepInEx\core</BepInExCore>
+    <InteropDir>$(FM26Dir)\BepInEx\interop</InteropDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="BepInEx.Core" HintPath="$(BepInExCore)\BepInEx.Core.dll" Private="false" />
+    <Reference Include="BepInEx.Unity.IL2CPP" HintPath="$(BepInExCore)\BepInEx.Unity.IL2CPP.dll" Private="false" />
+    <Reference Include="Il2CppInterop.Runtime" HintPath="$(BepInExCore)\Il2CppInterop.Runtime.dll" Private="false" />
+    <Reference Include="Il2Cppmscorlib" HintPath="$(InteropDir)\Il2Cppmscorlib.dll" Private="false" />
+    <Reference Include="UnityEngine.CoreModule" HintPath="$(InteropDir)\UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="UnityEngine.InputSystem" HintPath="$(InteropDir)\Unity.InputSystem.dll" Private="false" />
+    <Reference Include="UnityEngine.UIElementsModule" HintPath="$(InteropDir)\UnityEngine.UIElementsModule.dll" Private="false" />
+    <Reference Include="SI.Core" HintPath="$(InteropDir)\SI.Core.dll" Private="false" />
+    <Reference Include="SI.UI" HintPath="$(InteropDir)\SI.UI.dll" Private="false" />
+    <Reference Include="SI.Bindable" HintPath="$(InteropDir)\SI.Bindable.dll" Private="false" />
+  </ItemGroup>
+
+  <Target Name="ValidateGameReferences" BeforeTargets="ResolveReferences">
+    <Error Condition="!Exists('$(BepInExCore)\BepInEx.Unity.IL2CPP.dll')"
+           Text="BepInEx was not found under $(FM26Dir). Pass /p:FM26Dir=&quot;path to Football Manager 26&quot;." />
+  </Target>
+</Project>
